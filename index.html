@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr. Roi Yozevitch — AI Researcher · Educator · Public Intellectual</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:       #0D1B2E;
+      --gold:      #B8935A;
+      --gold-lt:   #C9A46A;
+      --parchment: #F5F2EB;
+      --warm:      #EAE5DB;
+      --text:      #1C2B3A;
+      --muted:     #627080;
+      --light:     #8B9BAC;
+      --white:     #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--parchment);
+      color: var(--text);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 64px;
+      background: var(--ink);
+      border-bottom: 1px solid rgba(184, 147, 90, 0.2);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--parchment);
+      letter-spacing: 0.03em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--gold);
+      padding: 10px 22px;
+      text-decoration: none;
+      transition: background 0.2s;
+    }
+
+    .nav-cta:hover { background: var(--gold-lt); }
+
+    /* ─── HERO ────────────────────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 100vh;
+      padding-top: 64px;
+    }
+
+    .hero-photo {
+      position: relative;
+      background: var(--ink);
+      overflow: hidden;
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      filter: grayscale(12%);
+      opacity: 0.92;
+    }
+
+    /* Inset gold-frame overlay — the "monograph portrait" detail */
+    .hero-photo::after {
+      content: '';
+      position: absolute;
+      inset: 28px;
+      border: 1px solid rgba(184, 147, 90, 0.35);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 64px 72px 64px 60px;
+      background: var(--parchment);
+    }
+
+    .hero-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 82px;
+      font-weight: 600;
+      line-height: 0.92;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin-bottom: 24px;
+    }
+
+    .hero-rule {
+      width: 100%;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 26px;
+    }
+
+    .hero-tagline {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 21px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.5;
+      max-width: 420px;
+      margin-bottom: 24px;
+    }
+
+    .hero-affil {
+      font-size: 11.5px;
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      line-height: 2.1;
+      margin-bottom: 44px;
+    }
+
+    .hero-affil span { display: block; }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ─── BUTTONS ─────────────────────────────────────── */
+    .btn-primary {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+      background: var(--ink);
+      padding: 15px 30px;
+      text-decoration: none;
+      border: 1px solid var(--ink);
+      transition: background 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .btn-secondary {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: transparent;
+      padding: 15px 30px;
+      text-decoration: none;
+      border: 1px solid rgba(13, 27, 46, 0.28);
+      transition: border-color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-secondary:hover { border-color: var(--ink); }
+
+    .btn-gold {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: var(--gold);
+      padding: 17px 38px;
+      text-decoration: none;
+      border: 1px solid var(--gold);
+      transition: background 0.2s;
+      display: inline-block;
+    }
+
+    .btn-gold:hover { background: var(--gold-lt); border-color: var(--gold-lt); }
+
+    .btn-ghost {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.65);
+      background: transparent;
+      padding: 17px 38px;
+      text-decoration: none;
+      border: 1px solid rgba(245, 242, 235, 0.22);
+      transition: border-color 0.2s, color 0.2s;
+      display: inline-block;
+    }
+
+    .btn-ghost:hover {
+      border-color: rgba(245, 242, 235, 0.55);
+      color: var(--parchment);
+    }
+
+    /* ─── NUMBERS BAR ─────────────────────────────────── */
+    .numbers-bar {
+      background: var(--ink);
+      border-top: 3px solid var(--gold);
+      padding: 52px 48px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .number-item {
+      padding: 0 32px;
+      border-right: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .number-item:first-child { padding-left: 0; }
+    .number-item:last-child  { padding-right: 0; border-right: none; }
+
+    .number-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 60px;
+      font-weight: 600;
+      color: var(--gold);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .number-label {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.45);
+    }
+
+    /* ─── SECTION SHELL ───────────────────────────────── */
+    .section-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+
+    .section-pad { padding: 96px 48px; }
+
+    .section-label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 50px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.08;
+      margin-bottom: 18px;
+    }
+
+    .section-rule {
+      width: 44px;
+      height: 1px;
+      background: var(--gold);
+      margin-bottom: 52px;
+    }
+
+    /* ─── AUDIENCES ───────────────────────────────────── */
+    .audiences { background: var(--warm); }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .audience-card {
+      background: var(--parchment);
+      padding: 44px 38px;
+      border-top: 2px solid transparent;
+      transition: border-color 0.25s;
+    }
+
+    .audience-card:hover { border-top-color: var(--gold); }
+
+    .audience-marker {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      color: var(--gold);
+      margin-bottom: 22px;
+      display: block;
+    }
+
+    .audience-type {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 14px;
+    }
+
+    .audience-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 24px;
+    }
+
+    .audience-examples {
+      font-size: 11px;
+      color: var(--light);
+      letter-spacing: 0.05em;
+      line-height: 1.8;
+    }
+
+    /* ─── OFFERS ──────────────────────────────────────── */
+    .offers { background: var(--parchment); }
+
+    .offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .offer-card {
+      background: var(--white);
+      border: 1px solid var(--warm);
+      padding: 42px 38px;
+      position: relative;
+      transition: box-shadow 0.25s;
+    }
+
+    .offer-card:hover {
+      box-shadow: 0 10px 48px rgba(13, 27, 46, 0.07);
+    }
+
+    .offer-card.featured {
+      border-color: var(--ink);
+    }
+
+    .offer-card.featured::before {
+      content: 'Flagship Program';
+      position: absolute;
+      top: -1px;
+      left: 38px;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      background: var(--ink);
+      color: var(--gold);
+      padding: 5px 12px;
+    }
+
+    .offer-tag {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .offer-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 31px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .offer-desc {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 28px;
+    }
+
+    .offer-detail {
+      list-style: none;
+      margin-bottom: 32px;
+    }
+
+    .offer-detail li {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 6px 0 6px 20px;
+      position: relative;
+      border-bottom: 1px solid var(--warm);
+    }
+
+    .offer-detail li:last-child { border-bottom: none; }
+
+    .offer-detail li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--gold);
+      font-size: 12px;
+    }
+
+    .offer-price {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 20px;
+      font-weight: 500;
+      color: var(--ink);
+      padding-top: 20px;
+      border-top: 1px solid var(--warm);
+      margin-bottom: 22px;
+    }
+
+    .offer-link {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      border-bottom: 1px solid var(--ink);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .offer-link:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    /* ─── ABOUT ───────────────────────────────────────── */
+    .about { background: var(--ink); }
+
+    .about .section-title { color: var(--parchment); }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: start;
+    }
+
+    .about-text {
+      font-size: 15.5px;
+      line-height: 1.85;
+      color: rgba(245, 242, 235, 0.72);
+    }
+
+    .about-text p + p { margin-top: 20px; }
+
+    .about-pull {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 26px;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--gold);
+      line-height: 1.45;
+      border-left: 1px solid rgba(184, 147, 90, 0.35);
+      padding-left: 32px;
+      margin-top: 44px;
+    }
+
+    .cred-list { list-style: none; }
+
+    .cred-item {
+      display: flex;
+      gap: 18px;
+      padding: 22px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .cred-item:last-child { border-bottom: none; }
+
+    .cred-roman {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      color: var(--gold);
+      min-width: 30px;
+      padding-top: 2px;
+    }
+
+    .cred-body {
+      font-size: 14px;
+      color: rgba(245, 242, 235, 0.65);
+      line-height: 1.65;
+    }
+
+    .cred-body strong {
+      color: var(--parchment);
+      font-weight: 500;
+      display: block;
+      margin-bottom: 4px;
+      font-size: 14.5px;
+    }
+
+    /* ─── YOUTUBE ─────────────────────────────────────── */
+    .youtube { background: var(--warm); }
+
+    .youtube-layout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 88px;
+      align-items: center;
+    }
+
+    .youtube-desc {
+      font-size: 15px;
+      line-height: 1.8;
+      color: var(--muted);
+      margin-bottom: 16px;
+    }
+
+    .content-pillars {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 36px;
+    }
+
+    .pillar {
+      font-size: 11.5px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text);
+      padding: 13px 16px;
+      background: var(--white);
+      border-left: 2px solid var(--gold);
+    }
+
+    .yt-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .yt-stat {
+      background: var(--parchment);
+      padding: 28px 24px;
+    }
+
+    .yt-stat-value {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 44px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .yt-stat-label {
+      font-size: 10.5px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ─── TESTIMONIALS ────────────────────────────────── */
+    .testimonials { background: var(--parchment); }
+
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .testimonial {
+      background: var(--warm);
+      padding: 38px 34px;
+      border-top: 2px solid var(--gold);
+    }
+
+    .testimonial-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 19px;
+      font-style: italic;
+      color: var(--ink);
+      line-height: 1.55;
+      margin-bottom: 26px;
+    }
+
+    .testimonial-name {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .testimonial-org {
+      font-size: 11px;
+      color: var(--light);
+      margin-top: 4px;
+    }
+
+    /* ─── CTA ─────────────────────────────────────────── */
+    .cta-section {
+      background: var(--ink);
+      text-align: center;
+      padding: 120px 48px;
+    }
+
+    .cta-section .section-label { margin-bottom: 28px; }
+
+    .cta-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 62px;
+      font-weight: 600;
+      color: var(--parchment);
+      line-height: 1.05;
+      margin-bottom: 24px;
+    }
+
+    .cta-sub {
+      font-size: 16px;
+      color: rgba(245, 242, 235, 0.55);
+      max-width: 480px;
+      margin: 0 auto 52px;
+      line-height: 1.7;
+    }
+
+    .cta-actions {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* ─── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: #070F1A;
+      padding: 44px 48px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: rgba(245, 242, 235, 0.55);
+      white-space: nowrap;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .footer-links a {
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.3);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-copy {
+      font-size: 11px;
+      color: rgba(245, 242, 235, 0.2);
+      white-space: nowrap;
+    }
+
+    /* ─── UPCOMING LECTURES ──────────────────────────── */
+    .lectures { background: var(--ink); }
+    .lectures .section-title { color: var(--parchment); }
+
+    .lecture-list { list-style: none; }
+
+    .lecture-item {
+      display: grid;
+      grid-template-columns: 160px 1fr auto;
+      align-items: center;
+      gap: 32px;
+      padding: 28px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      cursor: pointer;
+      transition: background 0.2s;
+      margin: 0 -24px;
+      padding-left: 24px;
+      padding-right: 24px;
+    }
+
+    .lecture-item:hover { background: rgba(255, 255, 255, 0.04); }
+    .lecture-item:hover .lecture-title { color: var(--gold); }
+
+    .lecture-item:last-child { border-bottom: none; }
+
+    .lecture-date {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--gold);
+      letter-spacing: 0.04em;
+      line-height: 1.5;
+    }
+
+    .lecture-date span {
+      display: block;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.35);
+      margin-top: 4px;
+    }
+
+    .lecture-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--parchment);
+      line-height: 1.2;
+      margin-bottom: 6px;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .lecture-venue {
+      font-size: 12px;
+      color: rgba(245, 242, 235, 0.45);
+      letter-spacing: 0.05em;
+    }
+
+    .lecture-note {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold);
+      white-space: nowrap;
+      border: 1px solid rgba(184, 147, 90, 0.35);
+      padding: 8px 16px;
+    }
+
+    @media (max-width: 860px) {
+      .lecture-item {
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+      .lecture-note { width: fit-content; }
+    }
+
+    /* ─── LECTURE MODAL ───────────────────────────────── */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(7, 15, 26, 0.82);
+      backdrop-filter: blur(4px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .modal-backdrop.open { opacity: 1; }
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal-panel {
+      background: var(--ink);
+      border: 1px solid rgba(184, 147, 90, 0.25);
+      max-width: 580px;
+      width: 100%;
+      padding: 52px 48px;
+      position: relative;
+      transform: translateY(16px);
+      transition: transform 0.25s ease;
+      direction: rtl;
+      text-align: right;
+    }
+
+    .modal-backdrop.open .modal-panel { transform: translateY(0); }
+
+    .modal-close {
+      position: absolute;
+      top: 20px;
+      left: 24px;
+      background: none;
+      border: none;
+      color: rgba(245, 242, 235, 0.4);
+      font-size: 24px;
+      cursor: pointer;
+      line-height: 1;
+      padding: 4px 8px;
+      transition: color 0.2s;
+    }
+
+    .modal-close:hover { color: var(--gold); }
+
+    .modal-eyebrow {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 34px;
+      font-weight: 600;
+      color: var(--parchment);
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+
+    .modal-rule {
+      width: 100%;
+      height: 1px;
+      background: rgba(184, 147, 90, 0.3);
+      margin-bottom: 24px;
+    }
+
+    .modal-meta {
+      font-size: 13px;
+      color: rgba(245, 242, 235, 0.5);
+      line-height: 2;
+      margin-bottom: 28px;
+    }
+
+    .modal-meta span { display: block; }
+
+    .modal-desc {
+      font-size: 15px;
+      color: rgba(245, 242, 235, 0.75);
+      line-height: 1.8;
+    }
+
+    .modal-desc a {
+      color: var(--gold);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.2s;
+    }
+
+    .modal-desc a:hover { color: var(--gold-lt); }
+
+    @media (max-width: 860px) {
+      .modal-panel { padding: 40px 28px; }
+      .modal-title { font-size: 26px; }
+    }
+
+    /* ─── FADE IN ─────────────────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s ease, transform 0.65s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-name { font-size: 64px; }
+      .hero-content { padding: 48px 48px 48px 44px; }
+      .about-grid { gap: 52px; }
+      .youtube-layout { gap: 52px; }
+    }
+
+    @media (max-width: 860px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-photo { height: 65vw; }
+      .hero-content { padding: 44px 28px; }
+      .hero-name { font-size: 52px; }
+      .hero-tagline { font-size: 18px; }
+
+      .numbers-bar {
+        grid-template-columns: 1fr 1fr;
+        padding: 40px 28px;
+        gap: 32px;
+      }
+      .number-item {
+        padding: 0;
+        border-right: none;
+      }
+      .number-value { font-size: 44px; }
+
+      .section-pad { padding: 64px 24px; }
+      .section-title { font-size: 38px; }
+
+      .audience-grid { grid-template-columns: 1fr; }
+      .offers-grid { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 44px; }
+      .youtube-layout { grid-template-columns: 1fr; gap: 44px; }
+      .testimonials-grid { grid-template-columns: 1fr; }
+
+      .cta-title { font-size: 40px; }
+      .cta-actions { flex-direction: column; align-items: center; }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+      }
+      .footer-links { flex-wrap: wrap; justify-content: center; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fade-in { opacity: 1; transform: none; transition: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ──────────────────────────────────────────── -->
+  <nav>
+    <a class="nav-logo" href="#">Dr. Roi Yozevitch</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="#contact">Get in Touch</a>
+  </nav>
+
+  <!-- ─── HERO ─────────────────────────────────────────── -->
+  <div class="hero">
+    <div class="hero-photo">
+      <img src="photos/yozevitch pr photo clean.jpg" alt="Dr. Roi Yozevitch" />
+    </div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">AI Researcher · Educator · Public Intellectual</p>
+      <h1 class="hero-name">Dr. Roi<br>Yozevitch</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-tagline">The trusted bridge between frontier AI, practical adoption, and deep human meaning.</p>
+      <div class="hero-affil">
+        <span>Head, Applied AI Lab · Ariel University</span>
+        <span>Author · Lecturer · YouTube Creator</span>
+        <span>Maimonides Scholar · Academic Researcher</span>
+      </div>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#contact">Book a Workshop</a>
+        <a class="btn-secondary" href="#services">See Services</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── NUMBERS BAR ───────────────────────────────────── -->
+  <div class="numbers-bar">
+    <div class="number-item fade-in">
+      <div class="number-value">45K</div>
+      <div class="number-label">YouTube Subscribers</div>
+    </div>
+    <div class="number-item fade-in">
+      <div class="number-value">160+</div>
+      <div class="number-label">Maimonides Lessons</div>
+    </div>
+    <div class="number-item fade-in">
+      <div class="number-value">2.1M</div>
+      <div class="number-label">Views in 2025</div>
+    </div>
+    <div class="number-item fade-in">
+      <div class="number-value">500+</div>
+      <div class="number-label">Course Students</div>
+    </div>
+  </div>
+
+  <!-- ─── AUDIENCES ─────────────────────────────────────── -->
+  <section class="audiences section-pad">
+    <div class="section-inner">
+      <p class="section-label fade-in">Who This Is For</p>
+      <h2 class="section-title fade-in">AI is transforming every field.<br>I help each of them navigate it.</h2>
+      <div class="section-rule fade-in"></div>
+      <div class="audience-grid">
+
+        <div class="audience-card fade-in">
+          <span class="audience-marker">I.</span>
+          <h3 class="audience-type">Organizations &amp; Companies</h3>
+          <p class="audience-desc">Leadership teams and employees who need to understand AI seriously — not just use it superficially. I design customized programs that match your organization's context, culture, and pace.</p>
+          <p class="audience-examples">Banks · Government Bodies · Healthcare · Professional Associations · High-Tech Companies · Municipalities</p>
+        </div>
+
+        <div class="audience-card fade-in">
+          <span class="audience-marker">II.</span>
+          <h3 class="audience-type">Individual Learners</h3>
+          <p class="audience-desc">Professionals, academics, and curious people who want to use AI with real understanding — not just follow prompts, but think clearly about what they're doing and why it works.</p>
+          <p class="audience-examples">Academics · Managers · Educators · Students · Researchers · Professionals in Transition</p>
+        </div>
+
+        <div class="audience-card fade-in">
+          <span class="audience-marker">III.</span>
+          <h3 class="audience-type">Conferences &amp; Communities</h3>
+          <p class="audience-desc">Keynote audiences from entrepreneurs to rabbis, from government ministers to university students. Every lecture is adapted to the audience in front of me — and they remember it.</p>
+          <p class="audience-examples">Academic Conferences · Corporate Events · Synagogues &amp; Communities · Universities · NGOs</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── SERVICES ──────────────────────────────────────── -->
+  <section class="offers section-pad" id="services">
+    <div class="section-inner">
+      <p class="section-label fade-in">Services</p>
+      <h2 class="section-title fade-in">Three ways to work together</h2>
+      <div class="section-rule fade-in"></div>
+      <div class="offers-grid">
+
+        <div class="offer-card fade-in">
+          <span class="offer-tag">Keynote &amp; Workshop</span>
+          <h3 class="offer-title">Lecture for Organizations</h3>
+          <p class="offer-desc">A keynote or workshop lecture adapted to your audience — whether you need an opening talk for a technology conference, a seminar for a professional association, or an evening lecture for a community.</p>
+          <ul class="offer-detail">
+            <li>Fully adapted to audience and context</li>
+            <li>Delivered in Hebrew or English</li>
+            <li>90–120 minutes with Q&amp;A</li>
+            <li>Based on current academic AI research</li>
+          </ul>
+          <a class="offer-link" href="#contact">Book a Lecture →</a>
+        </div>
+
+        <div class="offer-card featured fade-in">
+          <span class="offer-tag">For Organizations · B2B</span>
+          <h3 class="offer-title">AI Adoption Program</h3>
+          <p class="offer-desc">A structured four-session program that moves your team from confusion to genuine confidence — not by listing tools, but by building understanding of what AI is and how it applies to your actual work.</p>
+          <ul class="offer-detail">
+            <li>Understanding the AI revolution</li>
+            <li>Practical tools and real workflows</li>
+            <li>AI agents and automation</li>
+            <li>Risks, ethics, and responsible adoption</li>
+            <li>Department exercises and internal roadmap</li>
+          </ul>
+          <a class="offer-link" href="#contact">Request a Proposal →</a>
+        </div>
+
+        <div class="offer-card fade-in">
+          <span class="offer-tag">For Individuals</span>
+          <h3 class="offer-title">Online Courses</h3>
+          <p class="offer-desc">Structured learning journeys for people who want to understand AI seriously. Taught the way academics teach: with clarity, depth, and intellectual honesty — not hype or tool demos.</p>
+          <ul class="offer-detail">
+            <li>Introduction to AI</li>
+            <li>AI Agents and Automation</li>
+            <li>Claude Code / Claude CoWork</li>
+            <li>Ace Your Studies with AI</li>
+          </ul>
+          <a class="offer-link" href="#contact">View Courses →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── ABOUT ──────────────────────────────────────────── -->
+  <section class="about section-pad" id="about">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div>
+          <p class="section-label fade-in">About</p>
+          <h2 class="section-title fade-in">AI research.<br>Human understanding.<br>Real depth.</h2>
+          <div class="section-rule fade-in"></div>
+          <div class="about-text fade-in">
+            <p>Most AI educators come from one place: the hype side, or the purely technical side. Roi Yozevitch occupies a different position. He is an active academic researcher and Head of the Applied AI Lab at Ariel University — a scientist who publishes, advises PhD students, and works at the frontier of the field.</p>
+            <p>At the same time, he has spent years teaching Maimonides' <em>Guide for the Perplexed</em> to a growing public audience, thinking seriously about intelligence, education, knowledge, and what it means to understand rather than merely know.</p>
+            <p>This combination is not a coincidence. When Roi talks about artificial intelligence, he is not demonstrating tools. He is thinking about what intelligence is, what education requires, and how to remain oriented in a world changing faster than most institutions can process.</p>
+          </div>
+          <blockquote class="about-pull fade-in">"The trusted bridge between frontier AI, practical adoption, and deep human meaning."</blockquote>
+        </div>
+        <div>
+          <ul class="cred-list">
+            <li class="cred-item fade-in">
+              <span class="cred-roman">I.</span>
+              <div class="cred-body">
+                <strong>Head, Applied AI Lab — Ariel University</strong>
+                Full-time tenure-track academic researcher, PhD advisor, and active publisher in AI research. The scientific foundation behind every lecture and workshop.
+              </div>
+            </li>
+            <li class="cred-item fade-in">
+              <span class="cred-roman">II.</span>
+              <div class="cred-body">
+                <strong>YouTube Creator — 45,000 Subscribers</strong>
+                The channel "The World of Dr. Yozevitch" reaches a wide audience through long-form conversations, AI explanations, philosophical discussions, and Jewish thought.
+              </div>
+            </li>
+            <li class="cred-item fade-in">
+              <span class="cred-roman">III.</span>
+              <div class="cred-body">
+                <strong>Maimonides Scholar — 160+ Weekly Lessons</strong>
+                An ongoing public series on the <em>Guide for the Perplexed</em> — read by rabbis, students, and secular intellectuals alike — exploring the deep questions of intelligence, knowledge, and human understanding.
+              </div>
+            </li>
+            <li class="cred-item fade-in">
+              <span class="cred-roman">IV.</span>
+              <div class="cred-body">
+                <strong>Lecturer Across Every Sector</strong>
+                Has spoken to ultra-Orthodox rabbinic groups, government technology teams, bank executives, municipal workers, university students, and international conference audiences — in both Hebrew and English.
+              </div>
+            </li>
+            <li class="cred-item fade-in">
+              <span class="cred-roman">V.</span>
+              <div class="cred-body">
+                <strong>Author and Online Educator</strong>
+                Books, courses, and workshops on AI, learning, academic success, and advanced AI tools — with several hundred enrolled students and growing.
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── YOUTUBE ────────────────────────────────────────── -->
+  <section class="youtube section-pad" id="media">
+    <div class="section-inner">
+      <div class="youtube-layout">
+        <div>
+          <p class="section-label fade-in">Media</p>
+          <h2 class="section-title fade-in">The World of Dr. Yozevitch</h2>
+          <div class="section-rule fade-in"></div>
+          <p class="youtube-desc fade-in">A YouTube channel for people who want to think, not just scroll. Long-form conversations with scholars, researchers, and public figures. Explanatory videos on AI, philosophy, education, and civilization. A weekly series on Maimonides. In Hebrew and English.</p>
+          <p class="youtube-desc fade-in">The channel is not a media project. It is the trust engine — the place where audiences discover Roi's work and decide to go further.</p>
+          <div class="content-pillars fade-in">
+            <div class="pillar">AI &amp; Intelligence</div>
+            <div class="pillar">Philosophy &amp; Education</div>
+            <div class="pillar">Jewish Thought</div>
+            <div class="pillar">Long-form Conversations</div>
+          </div>
+        </div>
+        <div class="yt-stats fade-in">
+          <div class="yt-stat">
+            <div class="yt-stat-value">45K</div>
+            <div class="yt-stat-label">Subscribers</div>
+          </div>
+          <div class="yt-stat">
+            <div class="yt-stat-value">2.1M</div>
+            <div class="yt-stat-label">Views in 2025</div>
+          </div>
+          <div class="yt-stat">
+            <div class="yt-stat-value">240K</div>
+            <div class="yt-stat-label">Watch Hours in 2025</div>
+          </div>
+          <div class="yt-stat">
+            <div class="yt-stat-value">160+</div>
+            <div class="yt-stat-label">Maimonides Episodes</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── TESTIMONIALS ──────────────────────────────────── -->
+  <section class="testimonials section-pad">
+    <div class="section-inner">
+      <p class="section-label fade-in">What People Say</p>
+      <h2 class="section-title fade-in">From the audiences who've heard him</h2>
+      <div class="section-rule fade-in"></div>
+      <div class="testimonials-grid">
+
+        <div class="testimonial fade-in">
+          <p class="testimonial-text">"Roi doesn't just teach AI. He makes you understand what you're actually dealing with — the concepts, the implications, the decisions ahead. That kind of clarity is rare."</p>
+          <p class="testimonial-name">Seminar Participant</p>
+          <p class="testimonial-org">Technology Division, Israeli Banking Sector</p>
+        </div>
+
+        <div class="testimonial fade-in">
+          <p class="testimonial-text">"I expected another tool demonstration. What I got was a lecture that reframed how I think about our entire approach to AI adoption. We brought him back the following quarter."</p>
+          <p class="testimonial-name">Director of Operations</p>
+          <p class="testimonial-org">Municipal Government, Central District</p>
+        </div>
+
+        <div class="testimonial fade-in">
+          <p class="testimonial-text">"The Maimonides lessons and the AI explanations seem like they shouldn't go together. But in Roi's work they do — because he's asking the same question in both: what does it really mean to understand?"</p>
+          <p class="testimonial-name">YouTube Subscriber</p>
+          <p class="testimonial-org">45,000-subscriber community</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── UPCOMING LECTURES ───────────────────────────────── -->
+  <section class="lectures section-pad" id="upcoming-lectures">
+    <div class="section-inner">
+      <p class="section-label fade-in">Upcoming Lectures</p>
+      <h2 class="section-title fade-in">Coming up</h2>
+      <div class="section-rule fade-in"></div>
+      <ul class="lecture-list" id="lecture-list">
+        <!-- populated by loadLectures() -->
+      </ul>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────────────────── -->
+  <section class="cta-section" id="contact">
+    <p class="section-label fade-in">Get in Touch</p>
+    <h2 class="cta-title fade-in">Ready to work together?</h2>
+    <p class="cta-sub fade-in">Whether you need a keynote lecture, an organizational AI program, or are looking at online courses — the first step is a conversation.</p>
+    <div class="cta-actions fade-in">
+      <a class="btn-gold" href="mailto:yozevitch@gmail.com">Send an Email</a>
+      <a class="btn-gold" href="https://wa.me/123455667" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn-ghost" href="#services">Browse Services</a>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-logo">Dr. Roi Yozevitch</div>
+    <ul class="footer-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#media">Media</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <p class="footer-copy">© 2026 Dr. Roi Yozevitch</p>
+  </footer>
+
+  <!-- ─── LECTURE MODAL ────────────────────────────────────── -->
+  <div id="lecture-modal" class="modal-backdrop" hidden>
+    <div class="modal-panel" role="dialog" aria-modal="true">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <p class="modal-eyebrow" id="modal-eyebrow"></p>
+      <h3 class="modal-title" id="modal-title"></h3>
+      <div class="modal-rule"></div>
+      <div class="modal-meta" id="modal-meta"></div>
+      <div class="modal-desc" id="modal-desc"></div>
+    </div>
+  </div>
+
+  <script>
+    // ── Scroll reveal ────────────────────────────────────────
+    const faders = document.querySelectorAll('.fade-in');
+    const io = new IntersectionObserver(
+      entries => entries.forEach(e => {
+        if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+      }),
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+    faders.forEach(el => io.observe(el));
+
+    // ── Upcoming Lectures — Google Apps Script ───────────────
+    const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwVG3ZJrgNqo4xNbBLjFXRReq_dRbcBlbA_0nU9cklBGMfOA3vizMYVR2PGaERxdV37Iw/exec';
+
+    let lectureEvents = [];
+
+    function escapeHtml(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+
+    function linkify(text) {
+      // 1. Extract markdown links [label](url) before escaping so brackets aren't mangled
+      const mdLinks = [];
+      text = text.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, (_, label, url) => {
+        const placeholder = `\x00LINK${mdLinks.length}\x00`;
+        mdLinks.push(`<a href="${url}" target="_blank" rel="noopener">${label}</a>`);
+        return placeholder;
+      });
+
+      // 2. Escape HTML, then linkify bare URLs
+      let out = escapeHtml(text)
+        .replace(/((https?:\/\/|www\.)[^\s<]+)/gi, (match, full, proto) => {
+          const href = proto === 'www.' ? 'https://' + full : full;
+          return `<a href="${href}" target="_blank" rel="noopener">${full}</a>`;
+        })
+        .replace(/\n/g, '<br>');
+
+      // 3. Restore markdown links
+      mdLinks.forEach((link, i) => { out = out.replace(`\x00LINK${i}\x00`, link); });
+      return out;
+    }
+
+    async function loadLectures() {
+      const section = document.getElementById('upcoming-lectures');
+      const list    = document.getElementById('lecture-list');
+
+      if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL === 'YOUR_APPS_SCRIPT_URL') {
+        section.style.display = 'none'; return;
+      }
+
+      try {
+        const res   = await fetch(APPS_SCRIPT_URL);
+        if (!res.ok) { section.style.display = 'none'; return; }
+
+        const items = await res.json();
+        if (!Array.isArray(items) || !items.length) { section.style.display = 'none'; return; }
+
+        lectureEvents = items;
+
+        list.innerHTML = items.map((ev, idx) => {
+          const dt   = new Date(ev.start);
+          const date = dt.toLocaleDateString('en-GB', {
+            day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jerusalem'
+          });
+          const time = !ev.allDay
+            ? dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' })
+            : '';
+          const sub = [time, ev.location].filter(Boolean).join(' · ');
+
+          return `
+            <li class="lecture-item fade-in visible" data-idx="${idx}">
+              <div class="lecture-date">
+                ${escapeHtml(date)}
+                ${sub ? `<span>${escapeHtml(sub)}</span>` : ''}
+              </div>
+              <div>
+                <div class="lecture-title">${escapeHtml(ev.title)}</div>
+              </div>
+              <div class="lecture-note">View details →</div>
+            </li>`;
+        }).join('');
+
+        list.addEventListener('click', e => {
+          const item = e.target.closest('.lecture-item');
+          if (item) openModal(parseInt(item.dataset.idx));
+        });
+
+      } catch (err) {
+        section.style.display = 'none';
+      }
+    }
+
+    // ── Modal ─────────────────────────────────────────────────
+    const modal      = document.getElementById('lecture-modal');
+    const modalClose = document.getElementById('modal-close');
+
+    function openModal(idx) {
+      const ev   = lectureEvents[idx];
+      const dt   = new Date(ev.start);
+      const date = dt.toLocaleDateString('en-GB', {
+        weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Jerusalem'
+      });
+      const time = !ev.allDay
+        ? dt.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: 'Asia/Jerusalem' })
+        : '';
+
+      document.getElementById('modal-eyebrow').textContent  = 'Upcoming Lecture';
+      document.getElementById('modal-title').textContent    = ev.title;
+
+      document.getElementById('modal-meta').innerHTML = `<span>${escapeHtml(date + (time ? ' · ' + time : ''))}</span>`;
+      document.getElementById('modal-desc').innerHTML = [ev.location, ev.description]
+        .filter(Boolean)
+        .map(linkify)
+        .join('<br><br>');
+
+      modal.removeAttribute('hidden');
+      requestAnimationFrame(() => modal.classList.add('open'));
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      setTimeout(() => { modal.setAttribute('hidden', ''); document.body.style.overflow = ''; }, 250);
+    }
+
+    modalClose.addEventListener('click', closeModal);
+    modal.addEventListener('click', e => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
+    loadLectures();
+  </script>
+
+</body>
+</html>
