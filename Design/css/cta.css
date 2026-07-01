@@ -1,0 +1,40 @@
+/* cta.css — closing call-to-action section */
+
+.cta-section {
+  background: var(--royal);
+  text-align: center;
+  padding: 120px 48px;
+}
+
+.cta-section .section-label { color: var(--sky); }
+
+.cta-title {
+  font-family: var(--font-display);
+  font-size: 52px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 20px;
+}
+
+.cta-sub {
+  font-family: var(--font-body);
+  font-size: 18px;
+  color: var(--mist);
+  max-width: 480px;
+  margin: 0 auto 44px;
+  line-height: 1.7;
+}
+
+.cta-actions {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .cta-section { padding: 72px 24px; }
+  .cta-title { font-size: 34px; }
+  .cta-actions { flex-direction: column; align-items: center; }
+}

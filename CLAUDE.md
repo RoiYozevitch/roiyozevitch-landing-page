@@ -1,46 +1,72 @@
-# Landing Page — Dr. Roi Yozevitch
+# CLAUDE.md
 
-Single-file landing page (`index.html`) for Dr. Roi Yozevitch's personal brand. No build system, no framework — plain HTML/CSS with vanilla JS.
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project overview
+
+Landing page (`index.html`) for Dr. Roi Yozevitch's personal brand, styled with a modular plain-CSS system in `Design/css/`. No build system, no framework — plain HTML/CSS with vanilla JS.
 
 ## Files
 
 ```
-index.html                           # The entire page
-photos/yozevitch pr photo clean.jpg  # Hero portrait
+index.html                           # Page markup + the lecture-fetching/modal script
+Design/css/                          # Modular stylesheets — index.css @imports all the others
+Design/ref/                          # Reference screenshots the current design was based on
+photos/yozevitch pr photo clean.jpg  # Hero/about portrait
+photos/books/                        # Real book cover images (book-1.png..book-4.png), used in the Books section
 apps-script/Code.gs                  # Google Apps Script — upcoming lectures API
 Business Summary.md                  # Source of truth for all content and strategy
 .claude/launch.json                  # Preview server config (npx serve on port 3456)
 ```
 
+## Development
+
+There is no build, lint, or test step — `index.html` is the deployed artifact as-is.
+
+To preview locally, serve the directory:
+
+```
+npx serve -p 3456 .
+```
+
+This matches the config in `.claude/launch.json`.
+
 ## Design system
 
+CSS lives in `Design/css/`, one file per component/section, all `@import`ed from `Design/css/index.css` (which also holds the root tokens/reset). `index.html` links only `index.css`.
+
 **Palette**
-- `--ink: #0D1B2E` — deep navy, primary background and text
-- `--gold: #B8935A` — warm gold, accent (rules, markers, CTAs)
-- `--parchment: #F5F2EB` — warm off-white, main page background
-- `--warm: #EAE5DB` — slightly darker parchment, alternate section backgrounds
-- `--muted: #627080` — secondary text
-- `--light: #8B9BAC` — tertiary text (examples, meta)
+- `--royal: #1E3AE0` — primary background (hero, dark sections)
+- `--royal-dk: #16277A` — deep blue, gradients/shadows/footer
+- `--sky: #6FA8FF` — light accent, borders/glow on dark backgrounds
+- `--amber: #F5A623` — CTA pill buttons, highlight accents
+- `--ink: #0B1330` — body text on white/light surfaces
+- `--mist: #C7D6FF` — muted text on dark backgrounds
 
 **Typography**
-- Display / headings: `Cormorant Garamond` (Google Fonts) — serif, scholarly
-- Body / UI: `Inter` (Google Fonts) — clean, modern
+- Display / headings: `Baloo 2` (Google Fonts, 700/800) — rounded, heavy, bold energetic tone
+- Body / UI: `Nunito Sans` (Google Fonts, 400/600/700)
+- Script accent: `Caveat` (Google Fonts, 600) — used only for the "Roi Yozevitch" signature watermark in the About section
 
-**Aesthetic direction:** book title page / academic monograph, not startup. The hero photo has an inset gold-border frame (CSS `::after`). Section headers use a short gold `<div class="section-rule">` as a divider. Credentials use Roman numerals.
+**Aesthetic direction:** bold, energetic, rounded — pill-shaped buttons everywhere, rounded cards, no hairline rules. Based on the reference screenshots in `Design/ref/`. The signature element is the low-opacity Caveat-script "Roi Yozevitch" watermark behind the About-section portrait, paired with the pill-button system as the recurring visual device.
 
 ## Page sections (top to bottom)
 
-1. Fixed nav — logo left, links center, gold CTA button right
-2. Hero — split grid: photo left (dark, framed), title-page layout right
-3. Numbers bar — dark navy, 4 stats in large Cormorant numerals
-4. "Who This Is For" — 3 audience cards with Roman numeral markers
-5. Services (`#services`) — 3 offer cards; middle card has `.featured` class (flagship); no prices shown
-6. About (`#about`) — dark navy, 2-col: body text + Roman numeral credentials list
-7. Media (`#media`) — YouTube stats and content pillars
-8. Testimonials — 3 cards with gold top border
-9. Upcoming Lectures (`#upcoming-lectures`) — live from Google Calendar; hides if no events
-10. CTA (`#contact`) — dark navy, email + WhatsApp + browse buttons
-11. Footer — dark, logo / nav links / copyright
+1. Fixed nav — logo left, links center, amber pill CTA button right
+2. Hero — split grid: bold ALL-CAPS headline left, portrait right
+3. Stats bar — royal blue, 4 rounded stat cards (icon + Baloo number + label)
+4. "Who This Is For" — 3 rounded cards, amber top-border on hover
+5. Services (`#services`) — 3 rounded cards; middle card has `.featured` class (flagship, royal background); no prices shown
+6. About (`#about`) — 2-col: body text + credentials list, portrait with Caveat-script signature watermark
+7. Video/quote banner — full-bleed rounded image panel with an italic Baloo pull-quote overlay
+8. Media (`#media`) — YouTube stats and content pillars
+9. Awards/credibility strip — 6 real facts (role, reach, series, etc.), not fabricated awards
+10. Books (`photos/books/`) — 4 real book covers, each wrapped in a `.book-card` with a CSS `rotateY` tilt (alternating left/right) that straightens on hover
+11. Testimonials — 3 rounded cards
+12. Program mockup — tilted mockup card promoting the AI Adoption Program (a distinct offer from the books, not a book-promo stand-in)
+13. Upcoming Lectures (`#upcoming-lectures`) — live from Google Calendar; hides if no events
+14. CTA (`#contact`) — royal blue, email + WhatsApp + browse buttons
+15. Footer — royal-dk, logo / nav links / copyright
 
 ## Key conventions
 
@@ -75,6 +101,8 @@ The "Upcoming Lectures" section (`#upcoming-lectures`) fetches live from the "Sh
 - `description` → shown in the modal; URLs are auto-linked; defaults to empty if not set
 
 **Lecture modal:** clicking any lecture row opens a modal overlay with full details (date, time, location, description with clickable links). Close via × button, backdrop click, or Escape key. Implemented with vanilla JS — no library.
+
+**Security:** `title`, `location`, and `description` come from the calendar and are rendered via `innerHTML`, so they're untrusted input. `escapeHtml()` encodes `&`, `<`, `>`, `"`, and `'`. `linkify()` (used for `location`/`description`) must escape both the URL and label of any markdown-style `[label](url)` link it builds — it previously didn't, which let a calendar description inject HTML/JS into the modal. Keep both escaped if this function is touched again.
 
 ## Content source
 

@@ -1,0 +1,99 @@
+/* card.css — shared rounded card component (audiences, services, testimonials) */
+
+.card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 40px 34px;
+  border-top: 4px solid transparent;
+  box-shadow: 0 4px 24px rgba(11, 19, 48, 0.06);
+  transition: box-shadow 0.25s, border-color 0.25s;
+}
+
+.card:hover {
+  border-top-color: var(--amber);
+  box-shadow: 0 10px 36px rgba(11, 19, 48, 0.1);
+}
+
+.card.featured {
+  border-top-color: var(--amber);
+  background: var(--royal);
+}
+
+.card.featured .card-title,
+.card.featured .card-desc { color: var(--white); }
+
+.card-tag {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--royal);
+  background: rgba(30, 58, 224, 0.08);
+  border-radius: 999px;
+  padding: 6px 14px;
+  margin-bottom: 18px;
+}
+
+.card.featured .card-tag {
+  color: var(--ink);
+  background: var(--amber);
+}
+
+.card-title {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 14px;
+}
+
+.card-desc {
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  color: #4A5578;
+  line-height: 1.7;
+  margin-bottom: 20px;
+}
+
+.card-list { list-style: none; margin-bottom: 24px; }
+
+.card-list li {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--ink);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(11, 19, 48, 0.08);
+}
+
+.card-list li:last-child { border-bottom: none; }
+
+.card-meta {
+  font-family: var(--font-body);
+  font-size: 13.5px;
+  color: #6A7398;
+  line-height: 1.7;
+}
+
+.card.featured .card-meta { color: var(--mist); }
+
+.card-link {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--royal);
+  text-decoration: none;
+}
+
+.card.featured .card-link { color: var(--amber); }
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+@media (max-width: 860px) {
+  .card-grid { grid-template-columns: 1fr; }
+}

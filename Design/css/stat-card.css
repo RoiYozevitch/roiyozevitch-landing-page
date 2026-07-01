@@ -1,0 +1,51 @@
+/* stat-card.css — rounded stat cards (replaces numbers-bar; also absorbs trust-bar role) */
+
+.stats-bar {
+  background: var(--royal);
+  padding: 0 48px 72px;
+}
+
+.stat-grid {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.stat-card {
+  background: var(--white);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.stat-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 14px;
+  color: var(--royal);
+}
+
+.stat-value {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 800;
+  color: var(--royal);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.stat-label {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #5A6488;
+}
+
+@media (max-width: 860px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stats-bar { padding: 0 24px 48px; }
+}

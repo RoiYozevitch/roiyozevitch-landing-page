@@ -1,0 +1,58 @@
+/* video-banner.css — new full-bleed video/quote section */
+
+.video-banner {
+  position: relative;
+  margin: 0 48px;
+  border-radius: 28px;
+  overflow: hidden;
+  min-height: 420px;
+  display: flex;
+  align-items: center;
+}
+
+.video-banner img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+
+.video-banner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(22,39,122,0.92) 0%, rgba(30,58,224,0.55) 100%);
+  z-index: 1;
+}
+
+.video-banner-content {
+  position: relative;
+  z-index: 2;
+  padding: 64px;
+  max-width: 640px;
+}
+
+.video-banner-quote {
+  font-family: var(--font-display);
+  font-size: 32px;
+  font-weight: 800;
+  font-style: italic;
+  color: var(--white);
+  line-height: 1.25;
+  margin-bottom: 32px;
+}
+
+.video-banner-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 860px) {
+  .video-banner { margin: 0 24px; min-height: auto; }
+  .video-banner-content { padding: 40px 28px; }
+  .video-banner-quote { font-size: 22px; }
+}

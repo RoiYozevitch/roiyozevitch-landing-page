@@ -1,0 +1,52 @@
+/* index.css — root tokens, reset, base type, partial imports */
+
+@import url("utilities.css");
+@import url("buttons.css");
+@import url("navigation.css");
+@import url("hero.css");
+@import url("section.css");
+@import url("card.css");
+@import url("stat-card.css");
+@import url("about.css");
+@import url("video-banner.css");
+@import url("media.css");
+@import url("awards.css");
+@import url("books.css");
+@import url("program-mockup.css");
+@import url("lectures.css");
+@import url("cta.css");
+@import url("footer.css");
+
+/* Fonts are loaded via <link> tags in index.html <head> for performance:
+   Baloo+2:wght@700;800 · Nunito+Sans:wght@400;600;700 · Caveat:wght@600 */
+
+:root {
+  --royal:    #1E3AE0;
+  --royal-dk: #16277A;
+  --sky:      #6FA8FF;
+  --amber:    #F5A623;
+  --ink:      #0B1330;
+  --mist:     #C7D6FF;
+  --white:    #FFFFFF;
+
+  --font-display: 'Baloo 2', sans-serif;
+  --font-body:    'Nunito Sans', sans-serif;
+  --font-script:  'Caveat', cursive;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--white);
+  color: var(--ink);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

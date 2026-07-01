@@ -1,0 +1,45 @@
+/* buttons.css — pill button variants */
+
+.btn-primary,
+.btn-secondary,
+.btn-amber,
+.btn-ghost {
+  display: inline-block;
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 15px 32px;
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.15s;
+}
+
+.btn-primary {
+  color: var(--white);
+  background: var(--royal);
+  border: 1px solid var(--royal);
+}
+.btn-primary:hover { background: var(--royal-dk); transform: translateY(-1px); }
+
+.btn-secondary {
+  color: var(--royal);
+  background: transparent;
+  border: 1px solid var(--royal);
+}
+.btn-secondary:hover { background: rgba(30, 58, 224, 0.06); }
+
+.btn-amber {
+  color: var(--ink);
+  background: var(--amber);
+  border: 1px solid var(--amber);
+  font-weight: 800;
+}
+.btn-amber:hover { background: #FFB84D; transform: translateY(-1px); }
+
+.btn-ghost {
+  color: var(--mist);
+  background: transparent;
+  border: 1px solid rgba(199, 214, 255, 0.35);
+}
+.btn-ghost:hover { border-color: var(--mist); color: var(--white); }

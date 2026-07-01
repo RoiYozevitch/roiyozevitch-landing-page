@@ -1,0 +1,50 @@
+/* program-mockup.css — tilted AI Adoption Program one-pager mockup (replaces book-promo device) */
+
+.mockup-section { background: var(--royal); }
+
+.mockup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.mockup-copy .section-label { color: var(--sky); }
+
+.mockup-desc {
+  font-family: var(--font-body);
+  font-size: 15px;
+  color: var(--mist);
+  line-height: 1.75;
+  margin-bottom: 28px;
+}
+
+.mockup-cover-wrap {
+  display: flex;
+  justify-content: center;
+}
+
+.mockup-cover {
+  width: 260px;
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, var(--amber) 0%, var(--white) 55%);
+  border-radius: 12px;
+  box-shadow: 0 30px 60px rgba(0,0,0,0.35);
+  transform: rotate(-6deg);
+  display: flex;
+  align-items: flex-end;
+  padding: 24px;
+}
+
+.mockup-cover-label {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.15;
+}
+
+@media (max-width: 860px) {
+  .mockup-grid { grid-template-columns: 1fr; gap: 36px; }
+  .mockup-cover { width: 200px; }
+}

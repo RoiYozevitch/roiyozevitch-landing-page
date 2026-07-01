@@ -1,0 +1,37 @@
+/* books.css — real book covers, tilted 3D card treatment */
+
+.books-section { background: #F4F6FF; }
+
+.books-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 36px;
+  align-items: end;
+}
+
+.book-card {
+  perspective: 1000px;
+}
+
+.book-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 24px 44px rgba(11, 19, 48, 0.22);
+  transform: rotateY(14deg) rotateX(2deg);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.book-card:nth-child(even) .book-cover {
+  transform: rotateY(-14deg) rotateX(2deg);
+}
+
+.book-card:hover .book-cover {
+  transform: rotateY(0deg) rotateX(0deg);
+  box-shadow: 0 30px 54px rgba(11, 19, 48, 0.3);
+}
+
+@media (max-width: 860px) {
+  .books-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+}

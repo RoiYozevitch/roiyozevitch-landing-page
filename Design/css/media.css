@@ -1,0 +1,46 @@
+/* media.css — YouTube/media section: text + pillars | stat tiles */
+
+.media-section { background: var(--white); }
+
+.media-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+}
+
+.media-desc {
+  font-family: var(--font-body);
+  font-size: 16.5px;
+  line-height: 1.8;
+  color: #4A5578;
+  margin-bottom: 16px;
+}
+
+.content-pillars {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.pillar {
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+  padding: 14px 16px;
+  background: #F4F6FF;
+  border-radius: 12px;
+  border-left: 3px solid var(--amber);
+}
+
+.media-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 860px) {
+  .media-layout { grid-template-columns: 1fr; gap: 36px; }
+}

@@ -1,0 +1,24 @@
+/* utilities.css — scroll-reveal and shared helpers */
+
+.fade-in {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s ease, transform 0.65s ease;
+}
+
+.fade-in.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { opacity: 1; transform: none; transition: none; }
+}
+
+.pill {
+  border-radius: 999px;
+}
+
+.rounded-card {
+  border-radius: 20px;
+}

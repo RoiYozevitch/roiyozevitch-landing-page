@@ -1,0 +1,37 @@
+/* awards.css — new credibility strip (real facts, not fabricated awards) */
+
+.awards-strip { background: #F4F6FF; }
+
+.awards-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 20px;
+}
+
+.award-item {
+  text-align: center;
+  padding: 20px 12px;
+  border-right: 1px solid rgba(11, 19, 48, 0.08);
+}
+
+.award-item:last-child { border-right: none; }
+
+.award-eyebrow {
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  color: #6A7398;
+  margin-bottom: 6px;
+}
+
+.award-fact {
+  font-family: var(--font-display);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--royal);
+  line-height: 1.3;
+}
+
+@media (max-width: 860px) {
+  .awards-grid { grid-template-columns: repeat(2, 1fr); }
+  .award-item { border-right: none; border-bottom: 1px solid rgba(11, 19, 48, 0.08); padding: 20px 8px; }
+}
